@@ -1,0 +1,39 @@
+name: discorded
+main: discorded.Discorded
+version: 1.0-BETA
+api-version: "1.21"
+authors: ["Newt_00"]
+commands:
+  discorded:
+    description: Discord relay controls
+    usage: /discorded <reload|broadcast>
+    permission: discorded.admin
+    aliases:
+      - dcd
+      - dbcast
+  dbm:
+    description: Ping a Discord user from Minecraft
+    usage: /dbm <user> [message...]
+    permission: discorded.dbm
+  link:
+    description: Create a Discord link code
+    usage: /link
+    permission: discorded.link
+    aliases:
+      - dblink
+      - dl
+  linkbypass:
+    description: Permanently bypass discord link requirement for a player
+    usage: /linkbypass <add|remove|status> <player>
+    permission: discorded.forcelink.admin
+permissions:
+  discorded.admin:
+    default: op
+  discorded.dbm:
+    default: op
+  discorded.link:
+    default: true
+  discorded.forcelink.admin:
+    default: op
+  discorded.forcelink.bypass:
+    default: op

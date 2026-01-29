@@ -1,0 +1,8 @@
+version: 1
+bans:
+  bansWatcher:
+    target: ServerPanel
+    reason: "announce"
+    source: "CONSOLE"
+    createdAt: 1700000000000
+    expiresAt: 1700100000000

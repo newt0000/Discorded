@@ -1,0 +1,57 @@
+bot:
+  token: "PUT_TOKEN_HERE"
+
+discord:
+  # Discord server guild ID for user fetching (required to use the /dbm command
+  guildId: "PUT_GUILD_ID_HERE"
+  # Where Discord -> Minecraft relay listens (must be a text channel ID)
+  relayChannelId: "000000000000000000"
+
+  # Webhook for Minecraft -> Discord relay (lets us set username + avatar per message)
+  webhookUrl: "PUT_WEBHOOK_URL_HERE"
+
+features:
+  relayChat: true               # Minecraft player chat -> Discord
+  relayDiscordToMinecraft: true # Discord channel -> Minecraft
+  advancements: true            # Advancement broadcasts -> Discord
+  startStop: true               # Server start/stop notifications -> Discord
+  deathMessages: true           # Player Death Messages -> Discord
+  joinLeave: true               # Player join leave messages -> Discord
+  richPresence: true            # Server Player count in discord bot presence
+  banMessages: true             # Broadcast bans to discord
+  kickMessages: true            # Broadcast kicks to discord
+  discordLinking: true          # optionally allow users to link their discord acc with their mc acc
+  forceLinking: true            # Force players to link discord to play
+
+linking:
+  codeLength: 6
+  codeTtlSeconds: 600           # 10 minutes
+
+
+format:
+  presence:
+    updateSeconds: 15
+    template: "with {count} players" # will display as Playing with {count} players
+  server:
+    avatarUrl: "https://yourdomain.com/assets/server-icon.png"
+    username: "Minecraft Server"
+  useEmbeds: true               # true = embeds, false = plain text
+  discordToMinecraft:
+    includeChannelName: true    # prefixes [#channel] in MC
+  minecraftToDiscord:
+    avatar:
+      uuid: true                    # true = get mc-heads avatar using UUID method, false = Fetch with username method
+      # uses mc-heads.net to render player head by UUID
+      size: 128
+      overlay: true
+
+messages:
+  serverStart: ":green_circle: **Server started**"
+  serverStop: ":red_circle: **Server stopping**"
+  advancementPrefix: ":trophy:"
+
+command:
+  noPermission: "&cNo permission."
+  reloaded: "&aDiscorded config reloaded."
+  broadcastUsage: "&eUsage: /discorded broadcast <message>"
+  broadcastSent: "&aSent to Discord."
